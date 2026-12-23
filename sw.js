@@ -1,6 +1,6 @@
 // Caches the app and the recognition libraries so it keeps working with a weak connection.
-const CACHE = 'attendance-v1';
-const SHELL = ['./', './index.html', './app.js', './engine.js', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'attendance-v2';
+const SHELL = ['./', './index.html', './app.js', './engine.js', './config.js', './manifest.json', './icon-192.png', './icon-512.png'];
 const CDN = 'https://cdn.jsdelivr.net';
 
 self.addEventListener('install', e => {
