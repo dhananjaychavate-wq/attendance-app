@@ -44,6 +44,7 @@
   button.ghost { background: transparent; border-color: rgba(255,255,255,.5); color: #fff; }
   button.danger { color: var(--bad); border-color: #f1b5b5; }
   button.small { padding: 6px 10px; font-size: 14px; }
+  a.btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 10px 14px; text-align: center; text-decoration: none; }
   input[type=text], input[type=password], input[type=date], select {
     width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink);
   }
@@ -120,12 +121,11 @@
     <div class="cam">
       <video id="homeVideo" class="mirror" playsinline autoplay muted></video>
       <div class="guide"></div>
-      <div class="hint">Put your face in the oval. Keep the attendance background visible behind you.</div>
+      <div class="hint">Put your face in the oval. Keep the attendance spot visible behind you.</div>
     </div>
     <p id="homeStatus" class="status">Starting…</p>
     <button id="markBtn" class="primary big" disabled>Mark my attendance</button>
     <div id="result" class="result" hidden></div>
-    <p id="homeCount" class="count"></p>
   </section>
 
   <!-- Teacher screen -->
@@ -147,7 +147,7 @@
       </div>
       <div class="row">
         <button id="csvDayBtn" class="grow">Download this day (CSV)</button>
-        <button id="csvAllBtn" class="grow">Download all days (CSV)</button>
+        <a id="sheetLink" class="btn grow" target="_blank" rel="noopener" hidden>Open the Google Sheet</a>
       </div>
     </div>
 
@@ -213,17 +213,6 @@
         <h2>Teacher PIN</h2>
         <button id="pinChangeBtn">Change PIN</button>
       </div>
-      <div class="card">
-        <h2>Backup</h2>
-        <p class="muted">All data is stored only on this device. Download a backup regularly.</p>
-        <div class="row">
-          <button id="backupBtn" class="grow">Download backup</button>
-          <button id="restoreBtn" class="grow">Restore backup</button>
-        </div>
-        <div class="row" style="margin-top:8px">
-          <button id="eraseBtn" class="danger grow">Erase everything</button>
-        </div>
-      </div>
     </div>
 
     <button id="adminDoneBtn" class="primary big" style="margin-top:6px">Back to student screen</button>
@@ -257,9 +246,9 @@
 </dialog>
 
 <input type="file" id="filePick" accept="image/*" hidden>
-<input type="file" id="jsonPick" accept="application/json,.json" hidden>
 <div id="toast" hidden></div>
 
+<script src="config.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>
 </body>
